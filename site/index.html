@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTHUR CONSTRÓI UM CORAÇÃO — um gêmeo digital cardiovascular, do zero, em Java</title>
+<meta name="description" content="Sem PyTorch. Sem TensorFlow. Nem NumPy. Um autoencoder LSTM escrito à mão em Java puro, aprendendo o padrão cardíaco individual e detectando anomalias antes da crise — documentado em público, bugs incluídos.">
+<meta property="og:title" content="ARTHUR CONSTRÓI UM CORAÇÃO — do zero, em Java">
+<meta property="og:description" content="Cada multiplicação de matriz, cada gradiente, cada bug das 3 da manhã — à mão, em público. Sem PyTorch. Sem bibliotecas de ML. Java puro, dados cardíacos reais, totalmente documentado.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0805">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARTHUR CONSTRÓI UM CORAÇÃO — do zero, em Java">
+<meta name="twitter:description" content="Um autoencoder LSTM escrito à mão em Java puro — sem PyTorch, sem TensorFlow. Aprende o padrão cardíaco individual e detecta anomalias antes da crise. Build in public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 27s-9-6.1-9-12.3A5 5 0 0 1 16 11a5 5 0 0 1 9 3.7C25 20.9 16 27 16 27z' fill='none' stroke='%23ffb000' stroke-width='2'/%3E%3Cpath d='M4 16h6l2-4 3 8 2-5 2 3h5' fill='none' stroke='%23ffb000' stroke-width='1.5' opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ============ BOOT SEQUENCE ============ -->
+<div class="boot" id="boot" aria-hidden="true">
+  <pre class="boot-lines" id="boot-lines"></pre>
+  <button class="boot-skip" id="boot-skip" data-i18n="nav.skip">[ pular ]</button>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="reactor-mini" aria-hidden="true"></span>
+    <span class="brand-text">THE CAVE<small>// cardio twin</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#mission" data-i18n="nav.mission">A Missão</a>
+    <a href="#twin" data-i18n="nav.twin">O Gêmeo</a>
+    <a href="#demo" data-i18n="nav.demo">Demo ao Vivo</a>
+    <a href="#log" data-i18n="nav.log">Build Log</a>
+    <a href="#recruiters" data-i18n="nav.recruiters">Recrutadores</a>
+    <a class="nav-cta" href="#follow" data-i18n="nav.cta">Acompanhe a build</a>
+    <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" class="active">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas id="core-canvas" aria-hidden="true"></canvas>
+  <div class="hero-scan" aria-hidden="true"></div>
+
+  <div class="build-hud" aria-hidden="true">
+    <div class="bh-label" data-i18n="hero.hud.building">⚠ coração — em construção</div>
+    <div class="bar"><i></i></div>
+    <div class="bh-row"><span class="pct">22%</span><span class="bstatus">TRAINING</span></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow" data-i18n="hero.eyebrow"><span class="pulse-dot"></span>AO VIVO DA CAVERNA · construindo em público desde JAN 2026</p>
+    <h1 class="hero-title">
+      <span class="ht-line" data-i18n="hero.t1">ESTOU CONSTRUINDO</span>
+      <span class="ht-line" data-i18n="hero.t2">UM <em>CORAÇÃO</em></span>
+      <span class="ht-line" data-i18n="hero.t3">EM <b class="java">JAVA.</b></span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">Sem PyTorch. Sem TensorFlow. <span class="strike">Nem NumPy.</span>
+    Cada gate de LSTM, cada gradiente, cada bug das 3 da manhã — escrito à mão
+    e documentado em público. Um gêmeo digital que aprende <b>o seu padrão cardíaco</b>
+    e detecta anomalias antes da crise.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#demo" data-i18n="hero.cta1">Veja ele pensar <span class="arr">↓</span></a>
+      <a class="btn" href="#follow" data-i18n="hero.cta2">Acompanhe a jornada</a>
+    </div>
+  </div>
+
+  <div class="hero-hud" aria-hidden="true">
+    <div><span>spec</span><b>LSTM autoencoder · 30·16·8·16·30</b></div>
+    <div><span data-i18n="hero.hud.weights">pesos</span><b data-i18n="hero.hud.weightsv">derivados à mão</b></div>
+    <div><span>status</span><b class="amber">TRAINING — <span data-i18n="hero.hud.epoch">época</span> <i id="hud-epoch">47</i> · loss <i id="hud-loss">0.0841</i></b></div>
+    <div><span data-i18n="hero.hud.libs">bibliotecas</span><b data-i18n="hero.hud.libsv">0 · como planejado</b></div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>backpropagation through time</span><i>◆</i><span>chain rule</span><i>◆</i><span>no pytorch</span><i>◆</i>
+    <span>lstm gates</span><i>◆</i><span class="hot">build in public</span><i>◆</i><span>gradient descent</span><i>◆</i>
+    <span>pure java</span><i>◆</i><span class="red">⚑ anomaly detected</span><i>◆</i><span>MIMIC-III</span><i>◆</i>
+    <span>reconstruction error</span><i>◆</i>
+    <span>backpropagation through time</span><i>◆</i><span>chain rule</span><i>◆</i><span>no pytorch</span><i>◆</i>
+    <span>lstm gates</span><i>◆</i><span class="hot">build in public</span><i>◆</i><span>gradient descent</span><i>◆</i>
+    <span>pure java</span><i>◆</i><span class="red">⚑ anomaly detected</span><i>◆</i><span>MIMIC-III</span><i>◆</i>
+    <span>reconstruction error</span><i>◆</i>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ MISSION ============ -->
+<section class="section" id="mission">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <h2 data-i18n="mission.h2">A <em>MISSÃO</em></h2>
+    </div>
+
+    <div class="manifesto reveal">
+      <p data-i18n="mission.manifesto">Qualquer um chama <code>model.fit()</code>. <mark>Quase ninguém consegue explicar o que acontece lá dentro.</mark>
+      Então estou construindo o lado de dentro — um autoencoder LSTM em Java puro, cada gate e cada passo de
+      backpropagation through time derivado no quadro branco e digitado à mão. Com assistência de IA, e sem esconder isso.</p>
+    </div>
+
+    <blockquote class="stark reveal">
+      <p data-i18n="mission.q1">Meu sogro está com <b>endocardite.</b> Ninguém detectou os sinais <b>cedo o suficiente.</b></p>
+      <footer data-i18n="mission.qfoot">— o motivo de tudo isto existir</footer>
+      <p class="stark-reply" data-i18n="mission.qreply">Então construí algo que escuta o coração quando ninguém está olhando. <span>Cedo o bastante.</span></p>
+    </blockquote>
+
+    <div class="counters">
+      <div class="counter reveal"><b class="count" data-count="40000">0</b><span data-i18n="mission.c1">pacientes no MIMIC-III</span></div>
+      <div class="counter reveal" data-delay="80"><b><span class="count" data-count="3200">0</span>+</b><span data-i18n="mission.c2">parâmetros, à mão</span></div>
+      <div class="counter reveal" data-delay="160"><b class="count zero" data-count="0">0</b><span data-i18n="mission.c3">bibliotecas de ML</span></div>
+      <div class="counter reveal" data-delay="240"><b class="count" data-count="12">0</b><span data-i18n="mission.c4">episódios planejados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIGITAL TWIN — 3D HEART ============ -->
+<section class="section" id="twin">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">02</span>
+      <h2 data-i18n="twin.h2">O <em>GÊMEO DIGITAL</em></h2>
+      <p class="sec-sub" data-i18n="twin.sub">Um coração físico e o seu espelho computacional. O autoencoder LSTM aprende o ritmo normal — quando a realidade foge do que ele consegue reconstruir, o alarme dispara. <b>Cedo o bastante.</b></p>
+    </div>
+
+    <div class="twin-grid">
+      <div class="twin-stage reveal">
+       <div class="twin-frame">
+        <canvas id="heart-canvas" aria-label="Gêmeo digital cardiovascular — coração 3D batendo"></canvas>
+
+        <div class="twin-overlay" aria-hidden="true">
+          <div class="tw-tag tw-tl">
+            <span class="tw-k" data-i18n="twin.k.model">modelo</span>
+            <b>cardio-twin · v0.2</b>
+          </div>
+          <div class="tw-tag tw-tr">
+            <span class="tw-k">bpm</span>
+            <b id="heart-bpm">72</b>
+          </div>
+          <div class="tw-tag tw-bl">
+            <span class="tw-k" data-i18n="twin.k.state">estado</span>
+            <b id="heart-state" class="ok">RITMO SINUSAL</b>
+          </div>
+        </div>
+
+        <div class="ecg-wrap" aria-hidden="true">
+          <canvas id="ecg-canvas"></canvas>
+          <span class="ecg-lead" data-i18n="twin.ecg.lead">II · derivação</span>
+        </div>
+
+        <div class="stamp" id="heart-verdict"></div>
+        <div class="heart-fallback" id="heart-fallback" hidden>
+          <p data-i18n="twin.fallback1">O coração 3D precisa de WebGL + acesso ao Three.js (CDN).</p>
+          <p class="hf-sub" data-i18n="twin.fallback2">O monitor de ritmo e o detector continuam funcionando aqui ao lado.</p>
+        </div>
+       </div>
+        <p class="fig-caption" data-i18n="twin.fig">fig. 02 — o autoencoder como objeto vivo: sinais reais (esq.) → identidade latente e_p, 12 nós (centro) → reconstrução (dir.). Arraste para girar.</p>
+      </div>
+
+      <div class="twin-panel reveal" data-delay="120">
+        <p class="demo-lede" data-i18n="twin.lede">O gêmeo digital não é uma foto do coração — é um <b>modelo vivo</b> do seu padrão. Cada batida vira um vetor; o autoencoder tenta reconstruí-la a partir do que considera <b>normal</b>. Uma anomalia não passa pelo gargalo intacta: volta deformada, e o <b>erro de reconstrução</b> a entrega.</p>
+
+        <div class="demo-controls">
+          <button class="btn btn-small btn-toggle active" id="heart-normal" aria-pressed="true" data-i18n="twin.btn.normal">Ritmo normal</button>
+          <button class="btn btn-small btn-danger" id="heart-anomaly" data-i18n="twin.btn.anomaly">Injetar anomalia</button>
+        </div>
+
+        <div class="readout">
+          <div class="gauge">
+            <div class="gauge-top">
+              <span data-i18n="common.recerr">erro de reconstrução</span>
+              <b id="heart-gauge-read">0.031</b>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="heart-gauge-fill"></div>
+              <div class="gauge-thresh" title="threshold"></div>
+            </div>
+            <div class="gauge-scale"><span>0</span><span>threshold 0.12</span><span>0.4</span></div>
+          </div>
+
+          <div class="twin-stats">
+            <div class="ts"><b id="ts-beats">0</b><span data-i18n="twin.stat.beats">batidas observadas</span></div>
+            <div class="ts"><b id="ts-anom" class="zero">0</b><span data-i18n="twin.stat.anom">anomalias sinalizadas</span></div>
+            <div class="ts"><b>8</b><span data-i18n="twin.stat.latent">dim. no gargalo latente</span></div>
+          </div>
+
+          <div class="demo-log" id="heart-log" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="section section-alt" id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <h2 data-i18n="demo.h2">VEJA ELE <em>PENSAR</em></h2>
+      <p class="sec-sub" data-i18n="demo.sub">Um modelo vivo da tese — um autoencoder caçando anomalias cardíacas, no seu navegador.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-copy reveal">
+        <p class="demo-lede" data-i18n="demo.lede">Um autoencoder aprende a <b>comprimir e reconstruir</b> leituras cardíacas normais.
+        Uma anomalia não sobrevive à compressão — ela volta distorcida, e o
+        <b>erro de reconstrução</b> a denuncia.</p>
+
+        <div class="demo-controls">
+          <button class="btn btn-small" id="btn-normal" data-i18n="demo.btn.normal">Leitura normal</button>
+          <button class="btn btn-small btn-danger" id="btn-fraud" data-i18n="demo.btn.fraud">Leitura anômala</button>
+          <button class="btn btn-small btn-toggle active" id="btn-auto" aria-pressed="true">auto ●</button>
+        </div>
+
+        <div class="readout">
+          <div class="vec-row">
+            <span class="vec-label" data-i18n="demo.veclabel.in">x&nbsp;&nbsp;sinais do dia</span>
+            <span class="vec-label out" data-i18n="demo.veclabel.out">x̂&nbsp;&nbsp;reconstrução</span>
+          </div>
+          <div class="vec-bars" id="vec-bars"></div>
+
+          <div class="gauge">
+            <div class="gauge-top">
+              <span data-i18n="common.recerr">erro de reconstrução</span>
+              <b id="gauge-read">0.000</b>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="gauge-fill"></div>
+              <div class="gauge-thresh" title="threshold"></div>
+            </div>
+            <div class="gauge-scale"><span>0</span><span>threshold 0.12</span><span>0.4</span></div>
+          </div>
+
+          <div class="demo-log" id="demo-log" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="demo-stage reveal" data-delay="120">
+        <canvas id="ae-canvas" aria-label="Visualização do autoencoder cardiovascular"></canvas>
+        <div class="stamp" id="verdict"></div>
+        <p class="fig-caption" data-i18n="demo.fig">fig. 03 — autoencoder 8·5·3·5·8 (modelo de exibição). Os sinais fluem da esquerda → direita; o gargalo é onde a anomalia se revela.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD LOG ============ -->
+<section class="section" id="log">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">04</span>
+      <h2 data-i18n="log.h2">O <em>BUILD LOG</em></h2>
+      <p class="sec-sub" data-i18n="log.sub">Doze episódios, do projeto Maven vazio até um detector de anomalias funcionando. Mantido honesto — bugs incluídos.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item tl-done reveal-left">
+        <div class="tl-pin"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <span class="tl-ep">EP 01</span>
+            <span class="tl-date">JAN 12 · 2026</span>
+            <span class="tl-status tls-done" data-i18n="log.status.done">✓ PUBLICADO</span>
+          </div>
+          <h4 data-i18n="log.ep1.title">O motivo: meu sogro e a endocardite</h4>
+          <p data-i18n="log.ep1.body">O episódio de abertura. Por que estou construindo um gêmeo digital cardiovascular do zero — e por que <code>model.fit()</code> não é suficiente quando o problema é o seu coração. A história real que iniciou tudo.</p>
+          <div class="tl-files"><code>README.md</code><code>DEVLOG.md</code></div>
+        </div>
+      </div>
+
+      <div class="tl-item tl-active reveal-left" data-delay="60">
+        <div class="tl-pin"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <span class="tl-ep">EP 02</span>
+            <span class="tl-date">JAN 19 · 2026</span>
+            <span class="tl-status tls-active" data-i18n="log.status.active">● EM PROGRESSO</span>
+          </div>
+          <h4 data-i18n="log.ep2.title">Operações de matriz a partir do nada</h4>
+          <p data-i18n="log.ep2.body">Construindo <code>MatrixOps.java</code> e <code>VectorOps.java</code> — multiplicação, transposição, produto Hadamard — do zero. Caí na armadilha do zero-init no dia um: cada neurônio colapsando para o mesmo valor. Migrei para inicialização Xavier e entendi por que ela funciona, não apenas que funciona.</p>
+          <div class="tl-files"><code>MatrixOps.java</code><code>VectorOps.java</code><span class="tl-alert" data-i18n="log.ep2.alert">⚑ ainda testando dimensões</span></div>
+        </div>
+      </div>
+
+      <div class="tl-divider reveal"><span data-i18n="log.roadmap">— roadmap —</span></div>
+
+      <div class="tl-planned-grid reveal">
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 03</span>
+          <span class="tp-title" data-i18n="log.ep3.title">LSTM: por que o coração precisa de memória</span>
+          <p data-i18n="log.ep3.body">Gates de input, forget e output. Por que a frequência de hoje depende dos últimos 30 dias — e como a célula LSTM captura isso.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 04</span>
+          <span class="tp-title" data-i18n="log.ep4.title">Implementando a célula LSTM em Java</span>
+          <p data-i18n="log.ep4.body">Live coding. Cada gate mapeado linha por linha à equação matemática. Forward pass de uma timestep, do zero.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 05</span>
+          <span class="tp-title" data-i18n="log.ep5.title">Backprop Through Time</span>
+          <p data-i18n="log.ep5.body">O algoritmo mais confuso do deep learning. Como rastrear gradientes através de 30 timesteps sem perder a sanidade.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 06</span>
+          <span class="tp-title" data-i18n="log.ep6.title">Gradient checking</span>
+          <p data-i18n="log.ep6.body">Gradientes numéricos vs. analíticos. Verificação por diferenças finitas de cada derivada parcial. O teste que salva vidas.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 07</span>
+          <span class="tp-title" data-i18n="log.ep7.title">Carregando o MIMIC-III</span>
+          <p data-i18n="log.ep7.body">40 mil pacientes de UTI, milhões de sinais vitais. Parsing, normalização e o que "normal" realmente parece para cada paciente.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 08</span>
+          <span class="tp-title" data-i18n="log.ep8.title">O bug que quase matou o treino</span>
+          <p data-i18n="log.ep8.body">Quando o loss não desce e tudo parece correto. Gradient clipping, exploding gradients, e debugging em público.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 09</span>
+          <span class="tp-title" data-i18n="log.ep9.title">Virando um autoencoder</span>
+          <p data-i18n="log.ep9.body">Arquitetura encoder-decoder. O gargalo de informação que torna a detecção de anomalias possível.</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 10</span>
+          <span class="tp-title" data-i18n="log.ep10.title">Detectando anomalias</span>
+          <p data-i18n="log.ep10.body">Calibração de threshold. Erro de reconstrução como sinal de anomalia — ele se sustenta nos dados de teste?</p>
+        </div>
+        <div class="tl-planned-item">
+          <span class="tp-ep">EP 11</span>
+          <span class="tp-title" data-i18n="log.ep11.title">Métricas que importam</span>
+          <p data-i18n="log.ep11.body">Sensibilidade, especificidade, ROC-AUC, matriz de confusão. Em medicina, um falso negativo custa caro.</p>
+        </div>
+        <div class="tl-planned-item tp-final">
+          <span class="tp-ep">EP 12</span>
+          <span class="tp-title" data-i18n="log.ep12.title">Esse algoritmo teria ajudado?</span>
+          <p data-i18n="log.ep12.body">Voltando ao problema inicial. Benchmarks finais. Release open-source. Tudo documentado — incluindo o que não funcionou.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECRUITERS ============ -->
+<section class="section section-alt" id="recruiters">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">05</span>
+      <h2 data-i18n="recr.h2">PARA <em>RECRUTADORES</em></h2>
+      <p class="sec-sub" data-i18n="recr.sub">A versão de 90 segundos. Tudo que você precisa — prova de trabalho, não promessas.</p>
+    </div>
+
+    <div class="dossier reveal">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>arthur@thecave: ~/proof_of_work</span></div>
+        <pre class="term-body" data-i18n="recr.term"><span class="prompt">$</span> whoami
+<b>Arthur Lumertz Guimarães</b> — CS @ UNESC, Brasil · backend dev, SaaS em produção
+missão: entender IA de dentro para fora · trabalhar internacionalmente
+
+<span class="prompt">$</span> cat proof_of_work.txt
+[✓] Autoencoder LSTM em <b>Java puro</b> — cada operação de matriz,
+    gradiente e training loop escritos à mão. Zero bibliotecas de ML.
+[✓] Aplicado a <b>dados clínicos reais</b> — MIMIC-III, 40k pacientes
+    de UTI. Não é um dataset de brinquedo.
+[✓] Documentado <b>semanalmente, em público</b> — vídeo, código e
+    post-mortems honestos de cada bug.
+
+<span class="prompt">$</span> grep -i "o que isto prova" README.md
+fundamentos · follow-through · capacidade de explicar coisas difíceis de forma simples
+
+<span class="prompt">$</span> ./hire_me.sh<span class="cursor-blink">█</span></pre>
+      </div>
+      <div class="skill-tags" data-i18n="recr.skills"><span>Java</span><span>Maven</span><span>Álgebra linear</span><span>Backprop Through Time</span><span>LSTM</span><span>Autoencoders</span><span>Detecção de anomalias</span><span>Séries temporais</span><span>Backend / SaaS</span><span>Build in public</span></div>
+
+      <div class="contact-cta reveal">
+        <div class="cc-left">
+          <div class="cc-availability" data-i18n="recr.avail">
+            <span class="pulse-dot"></span>
+            Aberto a vagas de backend &amp; ML engineering · remoto e presencial
+          </div>
+          <a class="cc-email" href="mailto:arthurlugui@gmail.com">arthurlugui@gmail.com</a>
+          <p class="cc-note" data-i18n="recr.note">Estudante de CS na UNESC, Brasil · backend dev com SaaS em produção · disponível para estágios e vagas full-time</p>
+        </div>
+        <div class="cc-actions">
+          <a class="btn btn-primary" href="mailto:arthurlugui@gmail.com" data-i18n="recr.btn.email">Enviar e-mail</a>
+          <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://linkedin.com/in/arthur-lumertz" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOLLOW ============ -->
+<section class="section" id="follow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">06</span>
+      <h2 data-i18n="follow.h2">ACOMPANHE <em>A BUILD</em></h2>
+      <p class="sec-sub" data-i18n="follow.sub">Episódio novo toda semana. Escolha seu veneno.</p>
+    </div>
+
+    <div class="platforms">
+      <a class="platform reveal" href="https://youtube.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>
+        <div class="p-name">YouTube</div>
+        <div class="p-handle">@cardiotwin</div>
+        <div class="p-latest" data-i18n="follow.yt.latest"><span>último</span>LSTM: por que o coração precisa de memória — 18:42. Casa principal da série completa.</div>
+        <div class="p-cta" data-i18n="follow.yt.cta">Inscreva-se →</div>
+      </a>
+      <a class="platform reveal" data-delay="80" href="https://linkedin.com/in/arthur-lumertz" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+        <div class="p-name">LinkedIn</div>
+        <div class="p-handle">/in/arthur-lumertz</div>
+        <div class="p-latest" data-i18n="follow.li.latest"><span>último</span>Por que inicializo pesos com Xavier — uma thread sobre a armadilha do zero-init.</div>
+        <div class="p-cta" data-i18n="follow.li.cta">Conectar →</div>
+      </a>
+      <a class="platform reveal" data-delay="160" href="https://tiktok.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.04-2.82h-3.3v13.05a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 1 1 .72-5.06v-3.36a5.95 5.95 0 0 0-.72-.05A5.95 5.95 0 1 0 15.62 16V8.95a7.56 7.56 0 0 0 4.4 1.41V7.06a4.28 4.28 0 0 1-3.42-1.24z"/></svg>
+        <div class="p-name">TikTok</div>
+        <div class="p-handle">@cardio.twin</div>
+        <div class="p-latest" data-i18n="follow.tt.latest"><span>último</span>Clipe de 60s: assistindo o autoencoder esmagar uma anomalia no gargalo.</div>
+        <div class="p-cta" data-i18n="follow.tt.cta">Seguir →</div>
+      </a>
+      <a class="platform reveal" data-delay="240" href="https://github.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.15c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        <div class="p-name">GitHub</div>
+        <div class="p-handle">/cardio-twin-java</div>
+        <div class="p-latest" data-i18n="follow.gh.latest"><span>último</span>Cada commit, cada post-mortem. Leia o código — não há nada a esconder.</div>
+        <div class="p-cta" data-i18n="follow.gh.cta">Star no repo →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span class="reactor-mini" aria-hidden="true"></span>
+    <span class="f-copy">© 2026 THE CAVE · Arthur Lumertz Guimarães</span>
+    <span class="f-tag" data-i18n="footer.tag">// construído com Java, matemática e uma quantidade absurda de teimosia</span>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="iso.js"></script>
+<script src="char.js"></script>
+<script src="scene.js"></script>
+<script src="demo.js"></script>
+<script src="heart3d.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Maven
+target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
+
+# Private — internal strategy / working notes, not for the public repo
+CLAUDE.md
+TCC_RESUMO_GERAL.md
+
+# Data — MIMIC-III is under a Data Use Agreement and must NOT be committed
+data/mimic/
+*.csv
+!sample_patient_data.csv
