@@ -5,18 +5,18 @@
    ============================================================ */
 
 :root {
-  --ink:       #0b0805;
-  --panel:     #120d07;
-  --card:      #17110a;
+  --ink:       #151009;
+  --panel:     #1d1710;
+  --card:      #231c13;
   --amber:     #ffb000;
-  --amber-hot: #ff7a1a;
-  --red:       #ff3b30;
-  --green:     #57d97a;
-  --text:      #ece4d6;
-  --muted:     #97896f;
-  --muted-2:   #5a5040;
-  --line:      rgba(255, 176, 0, 0.12);
-  --line-2:    rgba(255, 176, 0, 0.25);
+  --amber-hot: #ff8a33;
+  --red:       #ff5349;
+  --green:     #6ee592;
+  --text:      #f4eee2;
+  --muted:     #bfb299;
+  --muted-2:   #8d8069;
+  --line:      rgba(255, 176, 0, 0.16);
+  --line-2:    rgba(255, 176, 0, 0.32);
 
   --f-disp: "Bricolage Grotesque", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -83,7 +83,7 @@ code {
   width: 200%; height: 200%;
   pointer-events: none;
   z-index: 9998;
-  opacity: 0.05;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 8s steps(10) infinite;
 }
@@ -267,12 +267,12 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
   .build-hud { top: auto; bottom: 18px; right: 18px; width: 180px; }
 }
 @media (max-width: 760px) {
-  #core-canvas { opacity: 0.45; }
+  #core-canvas { opacity: 0.32; }
 }
 .hero-scan {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,0.12) 3px 4px);
-  opacity: 0.5;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,0.10) 3px 4px);
+  opacity: 0.3;
 }
 .hero-inner { position: relative; z-index: 2; }
 
@@ -431,7 +431,7 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
 }
 .hero-hud > div:last-child { border-right: none; }
 .hero-hud span { color: var(--muted-2); letter-spacing: 0.2em; text-transform: uppercase; font-size: 10px; }
-.hero-hud b { font-weight: 500; color: var(--muted); }
+.hero-hud b { font-weight: 500; color: var(--text); }
 .hero-hud b.amber { color: var(--amber); }
 .hero-hud i { font-style: normal; color: var(--text); }
 
@@ -577,7 +577,7 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
 }
 .eq sub { font-size: 0.68em; color: var(--muted); }
 .eq-note {
-  font-family: var(--f-mono); font-size: 11.5px;
+  font-family: var(--f-mono); font-size: 12.5px;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
@@ -709,7 +709,7 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
 .demo-log {
   margin-top: 20px;
   font-family: var(--f-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: var(--muted);
   min-height: 100px;
@@ -753,10 +753,11 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
   60% { transform: rotate(8deg) scale(1); }
 }
 .fig-caption {
-  font-family: var(--f-mono); font-size: 11.5px;
-  color: var(--muted-2);
+  font-family: var(--f-mono); font-size: 12.5px;
+  color: var(--muted);
   margin-top: 14px;
   letter-spacing: 0.04em;
+  line-height: 1.6;
 }
 .twin-stage .fig-caption { line-height: 1.5; }
 
@@ -1119,11 +1120,11 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
   color: var(--muted-2);
 }
 .tp-title {
-  font-weight: 700; font-size: 15.5px; color: var(--muted);
+  font-weight: 700; font-size: 16px; color: var(--text);
 }
 .tl-planned-item.tp-final .tp-title { color: var(--amber); }
 .tl-planned-item p {
-  font-size: 13.5px; color: var(--muted-2); line-height: 1.6;
+  font-size: 14px; color: var(--muted); line-height: 1.6;
 }
 
 @media (max-width: 600px) {
@@ -1335,6 +1336,50 @@ body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--
 body.has-cursor .lang-toggle button { cursor: none; }
 @media (max-width: 920px) {
   .lang-toggle { margin-left: 0; }
+}
+
+/* ============================================================
+   MOBILE — tighter rhythm, less noise, bigger touch targets
+   ============================================================ */
+@media (max-width: 740px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .section { padding: 64px 0; }
+  .sec-head { margin-bottom: 36px; }
+
+  .nav { padding: 14px 18px; }
+  .nav.scrolled { padding: 10px 18px; }
+  .brand-text { font-size: 15px; }
+
+  .hero { padding: 100px 0 48px; }
+  .hero-scan { display: none; }
+  .hero-title { margin-bottom: 24px; }
+  .hero-sub { margin-bottom: 24px; }
+  .build-hud { display: none; }
+  .hero-hud { margin-top: 40px; }
+  .hero-hud > div { padding: 12px 16px; }
+
+  .marquee { padding: 10px 0; }
+  .marquee-track { font-size: 12px; }
+
+  .stark { padding: 24px 20px; margin: 44px 0; }
+  .counter { padding: 20px 18px; }
+  .counters { margin-top: 48px; }
+
+  .eq-grid { margin-bottom: 40px; }
+  .eq-card { padding: 20px 18px; }
+  .pipe { margin-bottom: 40px; }
+  .pipe-node { padding: 14px 12px; }
+
+  .term-body { padding: 20px 16px; line-height: 1.85; }
+  .readout { padding: 16px; }
+  .contact-cta { margin-top: 28px; }
+  .platform { padding: 22px 20px; }
+  .track { padding: 18px; }
+
+  .twin-grid, .demo-grid { gap: 36px; }
+  .tl-card { padding-bottom: 36px; }
+  .f-tag { margin-left: 0; }
 }
 
 /* ============================================================
