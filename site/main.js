@@ -12,12 +12,12 @@
   const seen = sessionStorage.getItem('booted');
 
   const LINES = [
-    ['CARDIO TWIN v0.2.0 — THE CAVE', ''],
+    ['CARDIO TWIN — THE CAVE', ''],
     ['> mounting workshop............', ' <span class="ok">OK</span>'],
-    ['> loading MIMIC-III vitals.....', ' <span class="ok">OK</span>'],
-    ['> scanning for ML libraries....', ' <span class="dim">0 found (as intended)</span>'],
-    ['> initializing LSTM gates......', ' <span class="dim">xavier, obviously</span>'],
-    ['> status: building in public · ep 02 / 12', ''],
+    ['> scanning for ML libraries....', ' <span class="dim">0 found (by design)</span>'],
+    ['> loading theory: BPTT.........', ' <span class="dim">in progress</span>'],
+    ['> production code..............', ' <span class="dim">not yet — that\'s the point</span>'],
+    ['> status: building in public · phase 0 / theory', ''],
   ];
 
   function endBoot() {
@@ -129,18 +129,5 @@
     counts.forEach((el) => {
       el.textContent = parseInt(el.dataset.count, 10).toLocaleString('en-US');
     });
-  }
-
-  /* ============ LIVE HUD — epoch & loss drift ============ */
-  const hudEpoch = document.getElementById('hud-epoch');
-  const hudLoss = document.getElementById('hud-loss');
-  if (hudEpoch && hudLoss && !reduceMotion) {
-    let epoch = 47, loss = 0.0841;
-    setInterval(() => {
-      epoch++;
-      loss = Math.max(0.012, loss * (0.985 + Math.random() * 0.02));
-      hudEpoch.textContent = epoch;
-      hudLoss.textContent = loss.toFixed(4);
-    }, 4000);
   }
 })();
